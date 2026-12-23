@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <ProjectReference Include="..\..\BuildingBlocks\LawHive.Contracts\LawHive.Contracts.csproj" />
+    <ProjectReference Include="..\..\BuildingBlocks\LawHive.ServiceDefaults\LawHive.ServiceDefaults.csproj" />
+    <ProjectReference Include="..\..\BuildingBlocks\LawHive.Llm\LawHive.Llm.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="PdfPig" />
+    <PackageReference Include="Docnet.Core" />
+    <PackageReference Include="Tesseract" />
+    <PackageReference Include="MimeKit" />
+    <PackageReference Include="MsgReader" />
+    <PackageReference Include="DocumentFormat.OpenXml" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="tessdata\**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="LawHive.Extraction.Tests" />
+  </ItemGroup>
+</Project>

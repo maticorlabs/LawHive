@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <ProjectReference Include="..\..\BuildingBlocks\LawHive.Contracts\LawHive.Contracts.csproj" />
+    <ProjectReference Include="..\..\BuildingBlocks\LawHive.ServiceDefaults\LawHive.ServiceDefaults.csproj" />
+    <ProjectReference Include="..\..\BuildingBlocks\LawHive.Llm\LawHive.Llm.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="LawHive.Agents.Tests" />
+  </ItemGroup>
+</Project>

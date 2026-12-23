@@ -1,0 +1,23 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/BuildingBlocks/">
+    <Project Path="src/BuildingBlocks/LawHive.Contracts/LawHive.Contracts.csproj" />
+    <Project Path="src/BuildingBlocks/LawHive.Llm/LawHive.Llm.csproj" />
+    <Project Path="src/BuildingBlocks/LawHive.ServiceDefaults/LawHive.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/">
+    <Project Path="src/Services/LawHive.Agents.Api/LawHive.Agents.Api.csproj" />
+    <Project Path="src/Services/LawHive.Documents.Api/LawHive.Documents.Api.csproj" />
+    <Project Path="src/Services/LawHive.Extraction.Api/LawHive.Extraction.Api.csproj" />
+    <Project Path="src/Services/LawHive.Gateway/LawHive.Gateway.csproj" />
+    <Project Path="src/Services/LawHive.Index.Api/LawHive.Index.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/LawHive.Agents.Tests/LawHive.Agents.Tests.csproj" />
+    <Project Path="tests/LawHive.Documents.Tests/LawHive.Documents.Tests.csproj" />
+    <Project Path="tests/LawHive.Extraction.Tests/LawHive.Extraction.Tests.csproj" />
+    <Project Path="tests/LawHive.Gateway.Tests/LawHive.Gateway.Tests.csproj" />
+    <Project Path="tests/LawHive.Index.Tests/LawHive.Index.Tests.csproj" />
+    <Project Path="tests/LawHive.Llm.Tests/LawHive.Llm.Tests.csproj" />
+  </Folder>
+</Solution>

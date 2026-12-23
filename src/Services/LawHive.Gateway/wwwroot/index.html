@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LawHive</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">⚖</span> LawHive <small>local legal intelligence</small></div>
+    <div class="topbar-right">
+      <button id="status-pill" class="status-pill" title="System status">● checking…</button>
+      <span id="current-user" class="muted current-user"></span>
+      <form method="post" action="/auth/logout" class="logout-form"><button class="btn ghost small" type="submit">Sign out</button></form>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <h2>Cases</h2>
+        <button class="btn primary small" id="new-case-btn">+ New</button>
+      </div>
+      <input id="case-filter" class="input" placeholder="Filter cases…">
+      <ul id="case-list" class="case-list"></ul>
+    </aside>
+
+    <main class="main">
+      <section id="empty-state" class="empty-state">
+        <h1>Welcome to LawHive</h1>
+        <p>Create a case, upload the client's documents — scans, decades-old typed pages, emails, Word files, PDFs — and LawHive
+          reads them (OCR included), extracts verified facts, builds the chronology and drafts documents with a citation for every statement.
+          Everything runs locally on this machine.</p>
+        <button class="btn primary" id="empty-new-case">Create your first case</button>
+      </section>
+
+      <section id="case-view" class="hidden">
+        <div class="case-header">
+          <div>
+            <h1 id="case-title"></h1>
+            <div id="case-meta" class="muted"></div>
+          </div>
+          <button class="btn danger ghost small" id="delete-case-btn">Delete case</button>
+        </div>
+
+        <nav class="tabs" id="tabs">
+          <button data-tab="documents" class="active">Documents</button>
+          <button data-tab="facts">Facts</button>
+          <button data-tab="analysis">Analysis &amp; Timeline</button>
+          <button data-tab="ask">Ask</button>
+          <button data-tab="drafts">Drafts</button>
+        </nav>
+
+        <!-- Documents -->
+        <div class="tab-panel" id="tab-documents">
+          <label id="dropzone" class="dropzone">
+            <input type="file" id="file-input" multiple hidden>
+            <strong>Drop files here or click to upload</strong>
+            <span class="muted">PDF (digital or scanned) · TIFF/PNG/JPEG scans · DOCX · EML/MSG emails · TXT/HTML/RTF</span>
+          </label>
+          <label class="checkbox"><input type="checkbox" id="force-ocr"> Force OCR (ignore any existing text layer — use for badly OCR'd old PDFs)</label>
+          <table class="table" id="doc-table">
+            <thead><tr><th>Document</th><th>Type</th><th>Status</th><th>Pages</th><th>Read quality</th><th>Facts</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <!-- Facts -->
+        <div class="tab-panel hidden" id="tab-facts">
+          <div class="toolbar">
+            <input id="fact-search" class="input" placeholder="Search facts, names, amounts…">
+            <div id="fact-kinds" class="chips"></div>
+          </div>
+          <table class="table" id="fact-table">
+            <thead><tr><th>Kind</th><th>Fact</th><th>Evidence (verbatim)</th><th>Source</th><th>Conf.</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <!-- Analysis -->
+        <div class="tab-panel hidden" id="tab-analysis">
+          <div class="toolbar">
+            <input id="analysis-focus" class="input grow" placeholder="Optional focus, e.g. 'limitation period and notice requirements'">
+            <button class="btn primary" id="run-analysis">Run analysis</button>
+          </div>
+          <div id="analysis-result"></div>
+        </div>
+
+        <!-- Ask -->
+        <div class="tab-panel hidden" id="tab-ask">
+          <div id="qa-log" class="qa-log"></div>
+          <form id="ask-form" class="toolbar">
+            <input id="ask-input" class="input grow" placeholder="Ask about this case, e.g. 'When was the notice served and by whom?'">
+            <button class="btn primary" type="submit">Ask</button>
+          </form>
+        </div>
+
+        <!-- Drafts -->
+        <div class="tab-panel hidden" id="tab-drafts">
+          <div class="draft-grid">
+            <div class="card">
+              <h3>New draft</h3>
+              <label>Document type<select id="draft-type" class="input"></select></label>
+              <label>Instructions<textarea id="draft-instructions" class="input" rows="5" placeholder="e.g. Demand payment of the outstanding invoices within 14 days; mention the late-payment clause."></textarea></label>
+              <div class="row">
+                <label>Tone<input id="draft-tone" class="input" placeholder="template default"></label>
+                <label>Jurisdiction<input id="draft-jurisdiction" class="input" placeholder="e.g. England &amp; Wales"></label>
+              </div>
+              <button class="btn primary" id="generate-draft">Generate draft</button>
+              <h3 class="spaced">Saved drafts</h3>
+              <ul id="draft-list" class="draft-list"></ul>
+            </div>
+            <div class="card" id="draft-editor-card">
+              <div class="muted">Generate or select a draft.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <aside id="source-panel" class="source-panel hidden">
+      <div class="source-head"><h3 id="source-title">Source</h3><button class="btn ghost small" id="close-source">✕</button></div>
+      <div id="source-body"></div>
+    </aside>
+  </div>
+
+  <dialog id="case-dialog">
+    <form method="dialog" id="case-form">
+      <h2>New case</h2>
+      <label>Case title<input name="title" class="input" required placeholder="Sharma v. Apex Builders"></label>
+      <label>Client name<input name="clientName" class="input" required placeholder="Priya Sharma"></label>
+      <label>Matter type<input name="matterType" class="input" placeholder="Construction contract dispute"></label>
+      <label>Notes<textarea name="description" class="input" rows="3" placeholder="What the client wants, key concerns…"></textarea></label>
+      <div class="row end">
+        <button class="btn ghost" value="cancel" formnovalidate>Cancel</button>
+        <button class="btn primary" value="create">Create case</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="text-dialog" class="wide">
+    <div class="dialog-head"><h2 id="text-title"></h2><button class="btn ghost small" id="close-text">✕</button></div>
+    <div id="text-body" class="text-body"></div>
+  </dialog>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>

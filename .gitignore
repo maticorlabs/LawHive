@@ -1,0 +1,12 @@
+bin/
+obj/
+.vs/
+*.user
+TestResults/
+data/
+storage/
+tessdata/*.traineddata
+*.db
+*.db-shm
+*.db-wal
+logs/
